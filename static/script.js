@@ -96,8 +96,9 @@ $(function () {
     listener();
     
     function requsetPlayerMovement (index, location)  {
-        console.log("requsetPlayerMovement");
+        
         if (index === clientControllingSpriteIndex) {
+            console.log("requsetPlayerMovement");
             socket.emit("move_request", {
                 "index": index,
                 "position": location
@@ -113,7 +114,8 @@ $(function () {
             stage.background.gridsCtx = grids; //[[]]
         });
         socket.on("sprites_data_update", function (response) {
-            for (spriteIndex in response) {
+            console.log("sprite data update")
+            for (let spriteIndex in response) {
                 stage.sprites[spriteIndex].gridPos = response[spriteIndex]["gridpos"]
             }
         });

@@ -38,7 +38,6 @@ export class Element {
         this.dragged = false;
     }
     isContaining ([x,y]) {
-        console.log(this,".bottomRight:", this.bottomRight)
         if (this.posX < x && 
             x < this.bottomRightX && 
             this.posY < y 
@@ -54,6 +53,7 @@ export class Element {
         return minusArr(this.pos, [x,y])
     }
     setRelativePos (elementPos, relPos) {
+        console.log( "setRltP",addArr(elementPos, relPos))
         this.pos = addArr(elementPos, relPos);
     }
     drag([x,y]) {
@@ -73,13 +73,14 @@ class ElementInGrid extends Element {
             stage,
             layer
         );
+        this.tileSize = tileSize;
         this.gridPos = gridPos;
     }
     get stageOffset() {
         return multArr(this.gridPos,[this.tileSize,this.tileSize]) 
     }
     get pos () {
-        console.log(this, "is getting pos, and shit", )
+        //console.log(this, "is getting pos, and shit", this.stageOffset,this.stage.pos)
         return addArr(this.stageOffset,this.stage.pos)
     }
     set pos (_pos) {
