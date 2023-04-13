@@ -45,55 +45,53 @@ $(function () {
 
     let isLastMouseEventDragging = false;
 
-    function listener () {
-        $(canvas).click(function(event){
-            let e = stage.oneContaining([event.offsetX, event.offsetY]);
-            let notCilcked;
-            if (isLastMouseEventDragging) return;
-            if (e) {
-                e.selected = true;
-                elementLastClicked = e;
-                notCilcked = itemPoped(stage.elements, e);
-            }
-            else {
-                notCilcked = stage.elements;
-            }
-            let oneReadyToMove = stage.oneReadyToMove;
-            let eventGridLocation = stage.gridLocationOf([event.offsetX, event.offsetY]);
-            if (e === stage.background && oneReadyToMove) {
-                const index = stage.sprites.indexOf(oneReadyToMove);
-                requsetPlayerMovement(index, eventGridLocation);
-                // console.log("you are supposedly holding",eventGridLocation)
-            }
-            
-            for (let element of notCilcked) element.selected = false
-        })
     
-        $(canvas).mousedown(function (event) {
-            isLastMouseEventDragging = false
-            //1740. now doing: make it possible to only trigger log when mousedown is not on player
-            let element = stage.oneContaining([event.offsetX, event.offsetY])
-            if (element === stage.background){
-                stage.hold([event.offsetX,event.offsetY]);
-            } else {
-                
-                //element.hold([event.offsetX,event.offsetY]);
-            }
-        })
-        $(canvas).mousemove(function (event) {
-            isLastMouseEventDragging = true;
-            if (stage.dragged) stage.drag([event.offsetX,event.offsetY])
-        })
+    $(canvas).click(function(event){
+        let e = stage.oneContaining([event.offsetX, event.offsetY]);
+        let notCilcked;
+        if (isLastMouseEventDragging) return;
+        if (e) {
+            e.selected = true;
+            elementLastClicked = e;
+            notCilcked = itemPoped(stage.elements, e);
+        }
+        else {
+            notCilcked = stage.elements;
+        }
+        let oneReadyToMove = stage.oneReadyToMove;
+        let eventGridLocation = stage.gridLocationOf([event.offsetX, event.offsetY]);
+        if (e === stage.background && oneReadyToMove) {
+            const index = stage.sprites.indexOf(oneReadyToMove);
+            requsetPlayerMovement(index, eventGridLocation);
+            // console.log("you are supposedly holding",eventGridLocation)
+        }
+        
+        for (let element of notCilcked) element.selected = false
+    })
 
-        $(canvas).mouseup(function (event) {
-            //1740. now doing: make it possible to only trigger log when mousedown is not on player
-            for (let element of stage.elements){
-                element.release();
-            }
-            stage.release();
-        })
-    }
-    listener();
+    $(canvas).mousedown(function (event) {
+        isLastMouseEventDragging = false
+        //1740. now doing: make it possible to only trigger log when mousedown is not on player
+        let element = stage.oneContaining([event.offsetX, event.offsetY])
+        if (element === stage.background){
+            stage.hold([event.offsetX,event.offsetY]);
+        } else {
+            
+            //element.hold([event.offsetX,event.offsetY]);
+        }
+    })
+    $(canvas).mousemove(function (event) {
+        isLastMouseEventDragging = true;
+        if (stage.dragged) stage.drag([event.offsetX,event.offsetY])
+    })
+
+    $(canvas).mouseup(function (event) {
+        //1740. now doing: make it possible to only trigger log when mousedown is not on player
+        for (let element of stage.elements){
+            element.release();
+        }
+        stage.release();
+    })
     
     function requsetPlayerMovement (index, location)  {
         
