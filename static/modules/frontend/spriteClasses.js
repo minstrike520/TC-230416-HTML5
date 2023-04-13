@@ -135,17 +135,22 @@ export class Player extends ElementInGrid {
         else this.readyToMove = false;
         this._selected = bool;
     }
-    draw (ctx) {
+    draw_old (ctx) {
         ctx.fillStyle = "red";
         ctx.fillRect(this.posX, this.posY, 50, 50);
     }
+    draw (ctx) {
+        let img = document.createElement("img");
+        img.src = "static/img/spriteTest.png";
+        ctx.drawImage(img,this.posX, this.posY)
+    }
     update (ctx) {
-        this.draw(ctx);
         if (this.selected) {
             if (this.readyToMove) ctx.fillStyle = "cyan";
             else ctx.fillStyle = "blue";
             ctx.fillRect(this.posX, this.posY, 50, 50);
         } 
+        this.draw(ctx);
     }
 }
 export class BackGround extends Element {
