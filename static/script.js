@@ -1,11 +1,11 @@
-import { url, canvasWidth as CANVASWIDTH, canvasHeight as CANVASHEIGHT} from "./modules/frontend/configs.js";
+import { url, canvasWidth as CANVASWIDTH, canvasHeight as CANVASHEIGHT} from "./configs/configs.js";
+import { Graphics } from "./modules/Graphics.js";
 
 $.ajaxSetup({async: false});
 
 $(function () {
-    var socket = io.connect(); 
-    var canvas = document.querySelector("canvas");
-    var ctx = canvas.getContext('2d');
+    let canvas = document.querySelector("canvas")
+    let graphics = new Graphics(canvas);    
 
     canvas.width = CANVASWIDTH;
     canvas.height = CANVASHEIGHT;
@@ -14,8 +14,8 @@ $(function () {
 
     function animate () {
         window.requestAnimationFrame(animate);
-        ctx.fillStyle = "red";
-        ctx.fillRect(0,0,50,50);
+        graphics.drawSquare([0,0],70,"blue");
+        graphics.drawPicture([70,0],"original","ico.bmp")
     }
     animate();
     
