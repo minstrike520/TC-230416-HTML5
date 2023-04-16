@@ -1,6 +1,6 @@
 const imgs = "/static/img/";
 
-export class Graphics {
+export default class Graphics {
     constructor(canvas) {
         this.ctx = canvas.getContext('2d');
         this.imgs = imgs;

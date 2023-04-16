@@ -1,5 +1,5 @@
 import { url, canvasWidth as CANVASWIDTH, canvasHeight as CANVASHEIGHT} from "./configs/configs.js";
-import { Graphics } from "./modules/Graphics.js";
+import Graphics from "./modules/Graphics.js";
 
 $.ajaxSetup({async: false});
 
