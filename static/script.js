@@ -4,7 +4,7 @@ const url = "http://localhost:80/";
 let data, configs;
 $.ajaxSetup({async: false});
 
-let request = $.get(url+"/stage1")
+let request = $.get(url+"stage1")
 .done(function(result){
     console.log("Received data:",result)
     data = result;
