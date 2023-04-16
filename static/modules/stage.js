@@ -1,6 +1,6 @@
 //stage也不儲存網格大小，那個留給camera
 import { tileDict } from "./tileDict";
-import { tileSize } from "./configs";
+import { tileSize } from "../configs/configs";
 
 export class Stage {
     constructor(gridMap) {
@@ -20,6 +20,6 @@ export class Stage {
         return [this.grids[0].length, this.grids.length]
     }
     drawingFunction(ctx,size) {
-        for (grids)
+        
     }
 }

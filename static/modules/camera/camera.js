@@ -1,4 +1,4 @@
-import { tileSize } from "../configs";
+import { tileSize } from "../../configs/configs";
 
 //todo: 把ctx抽換成自訂graphics物件
 
